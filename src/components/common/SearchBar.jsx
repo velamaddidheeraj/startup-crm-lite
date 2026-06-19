@@ -1,92 +1,56 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Search, X } from 'lucide-react';
 
 /**
- * SearchBar is a controlled, debounced text input for filtering leads.
- * It emits the debounced value via `onChange` after 300ms of inactivity
- * and shows a clear button when there is any text in the field.
+ * SearchBar component renders a debounced search input with icon and clear button.
  *
  * @component
- * @param {Object}   props
- * @param {string}   props.value     - The current search query value (controlled)
- * @param {Function} props.onChange  - Callback invoked with the debounced search string
+ * @param {Object} props - Component properties
+ * @param {string} props.value - Controlled search value from parent
+ * @param {Function} props.onChange - Callback fired 300ms after user stops typing
+ * @returns {React.JSX.Element} The rendered search bar
  */
 export default function SearchBar({ value, onChange }) {
-  // Internal "live" value drives the input visually at every keystroke
-  const [inputValue, setInputValue] = useState(value);
-  const debounceTimer = useRef(null);
+  const [localValue, setLocalValue] = useState(value);
 
-  // Keep internal value in sync if the parent resets value externally (e.g. "Clear filters")
   useEffect(() => {
-    setInputValue(value);
+    setLocalValue(value);
   }, [value]);
 
-  /**
-   * Handles every keystroke: updates the local display value immediately
-   * and schedules the debounced parent callback after 300ms of silence.
-   *
-   * @param {React.ChangeEvent<HTMLInputElement>} e
-   */
-  const handleChange = (e) => {
-    const raw = e.target.value;
-    setInputValue(raw);
-
-    // Clear any pending timer so we only fire once the user pauses
-    clearTimeout(debounceTimer.current);
-    debounceTimer.current = setTimeout(() => {
-      onChange(raw);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (localValue !== value) {
+        onChange(localValue);
+      }
     }, 300);
-  };
 
-  /**
-   * Clears both the local display value and the debounced parent value immediately.
-   */
+    return () => clearTimeout(timer);
+  }, [localValue, onChange, value]);
+
   const handleClear = () => {
-    clearTimeout(debounceTimer.current);
-    setInputValue('');
+    setLocalValue('');
     onChange('');
   };
 
   return (
     <div className="relative flex-1">
-      {/* Leading magnifying glass icon */}
-      <Search
-        className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-4.5 h-4.5 pointer-events-none"
-        aria-hidden="true"
-      />
-
+      <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5 pointer-events-none" />
       <input
         type="text"
-        value={inputValue}
-        onChange={handleChange}
         placeholder="Search by name, company, or email..."
+        value={localValue}
+        onChange={(e) => setLocalValue(e.target.value)}
         aria-label="Search leads by name, company, or email"
-        className="
-          w-full pl-10 pr-9 py-2.5
-          bg-slate-50 dark:bg-slate-800
-          border border-slate-200 dark:border-slate-700
-          text-slate-900 dark:text-slate-100
-          placeholder-slate-400
-          rounded-xl text-sm font-medium
-          focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent focus:bg-white dark:focus:bg-slate-800
-          transition-all duration-200
-        "
+        className="w-full pl-11 pr-10 py-2.5 bg-slate-800 light:bg-slate-50 border border-slate-700 light:border-slate-200 text-slate-100 light:text-slate-950 placeholder-slate-400 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-slate-855 light:focus:bg-white transition-all duration-200"
       />
-
-      {/* Clear (×) button — only visible when there is text */}
-      {inputValue && (
+      {localValue && (
         <button
           type="button"
           onClick={handleClear}
-          aria-label="Clear search query"
-          className="
-            absolute right-3 top-1/2 -translate-y-1/2
-            text-slate-400 hover:text-slate-600 dark:hover:text-slate-200
-            transition-colors duration-150 cursor-pointer
-            p-0.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700
-          "
+          aria-label="Clear search"
+          className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 text-slate-400 light:text-slate-450 hover:text-slate-200 light:hover:text-slate-600 transition-colors duration-200 cursor-pointer"
         >
-          <X className="w-3.5 h-3.5" />
+          <X className="w-4 h-4" />
         </button>
       )}
     </div>

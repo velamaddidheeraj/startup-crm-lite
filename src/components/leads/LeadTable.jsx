@@ -16,7 +16,7 @@ import StatusBadge from './StatusBadge';
  * @param {string} props.leads[].email - Contact email address
  * @param {string} [props.leads[].phone] - Contact phone number
  * @param {string} [props.leads[].source] - Lead acquisition source (e.g. "LinkedIn")
- * @param {string} [props.leads[].dateAdded] - Date string representation
+ * @param {string} [props.leads[].createdAt] - ISO date string when the lead was created
  * @param {Function} props.onEdit - Callback function triggered when editing a lead record
  * @param {Function} props.onDelete - Callback function triggered when deleting a lead record
  * @returns {React.JSX.Element} The rendered lead list table
@@ -40,11 +40,11 @@ export default function LeadTable({ leads, onEdit, onDelete }) {
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-205 dark:border-slate-800 shadow-sm overflow-hidden">
+    <div className="bg-slate-900 light:bg-white rounded-2xl border border-slate-800 light:border-slate-200 shadow-sm overflow-hidden transition-colors duration-200">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 text-xs font-bold text-slate-450 dark:text-slate-500 uppercase tracking-wider">
+            <tr className="bg-slate-850 light:bg-slate-50 border-b border-slate-800 light:border-slate-100 text-xs font-bold text-slate-400 light:text-slate-500 uppercase tracking-wider transition-colors duration-200">
               <th className="px-6 py-4">Lead Name</th>
               <th className="px-6 py-4">Company</th>
               <th className="px-6 py-4">Status</th>
@@ -54,20 +54,20 @@ export default function LeadTable({ leads, onEdit, onDelete }) {
               <th className="px-6 py-4 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-slate-850">
+          <tbody className="divide-y divide-slate-800 light:divide-slate-100 transition-colors duration-200">
             {leads.length > 0 ? (
               leads.map((lead) => (
-                <tr key={lead.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-all group">
+                <tr key={lead.id} className="hover:bg-slate-800/20 light:hover:bg-slate-50/50 transition-colors duration-200 group">
                   
                   {/* Column 1: Name */}
                   <td className="px-6 py-4">
-                    <span className="text-sm font-bold text-slate-950 dark:text-slate-100 group-hover:text-primary dark:group-hover:text-blue-400 transition-colors">
+                    <span className="text-sm font-bold text-slate-100 light:text-slate-950 group-hover:text-indigo-400 group-hover:light:text-indigo-600 transition-colors duration-200">
                       {lead.name}
                     </span>
                   </td>
                   
                   {/* Column 2: Company */}
-                  <td className="px-6 py-4 text-sm text-slate-650 dark:text-slate-350 font-medium">
+                  <td className="px-6 py-4 text-sm text-slate-350 light:text-slate-600 font-medium transition-colors duration-200">
                     {lead.company}
                   </td>
                   
@@ -77,7 +77,7 @@ export default function LeadTable({ leads, onEdit, onDelete }) {
                   </td>
                   
                   {/* Column 4: Email */}
-                  <td className="px-6 py-4 text-sm text-slate-600 dark:text-slate-400 font-medium">
+                  <td className="px-6 py-4 text-sm text-slate-400 light:text-slate-600 font-medium transition-colors duration-200">
                     <span className="flex items-center gap-1.5 truncate max-w-[180px]">
                       <Mail className="w-4 h-4 text-slate-400 shrink-0" />
                       {lead.email}
@@ -85,7 +85,7 @@ export default function LeadTable({ leads, onEdit, onDelete }) {
                   </td>
                   
                   {/* Column 5: Source */}
-                  <td className="px-6 py-4 text-sm text-slate-600 dark:text-slate-400 font-medium">
+                  <td className="px-6 py-4 text-sm text-slate-400 light:text-slate-600 font-medium transition-colors duration-200">
                     <span className="flex items-center gap-1.5">
                       <Globe className="w-4 h-4 text-slate-400 shrink-0" />
                       {lead.source || 'Other'}
@@ -93,10 +93,10 @@ export default function LeadTable({ leads, onEdit, onDelete }) {
                   </td>
                   
                   {/* Column 6: Date Added */}
-                  <td className="px-6 py-4 text-sm text-slate-500 dark:text-slate-400 font-semibold">
+                  <td className="px-6 py-4 text-sm text-slate-450 light:text-slate-500 font-semibold transition-colors duration-200">
                     <span className="flex items-center gap-1.5">
                       <Calendar className="w-4 h-4 text-slate-400 shrink-0" />
-                      {formatDate(lead.dateAdded)}
+                      {formatDate(lead.createdAt || lead.dateAdded)}
                     </span>
                   </td>
                   
@@ -108,18 +108,18 @@ export default function LeadTable({ leads, onEdit, onDelete }) {
                       <button
                         onClick={() => onEdit(lead)}
                         title="Edit Lead"
-                        className="p-1.5 hover:bg-slate-100 hover:text-primary dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-slate-450"
+                        className="p-1.5 hover:bg-slate-800 light:hover:bg-slate-100 hover:text-indigo-400 light:hover:text-primary rounded-lg transition-colors duration-200 cursor-pointer text-slate-400"
                       >
-                        <Pencil className="w-4.5 h-4.5" />
+                        <Pencil className="w-5 h-5" />
                       </button>
                       
                       {/* Trash Delete button */}
                       <button
                         onClick={() => onDelete(lead.id)}
                         title="Delete Lead"
-                        className="p-1.5 hover:bg-rose-50 hover:text-danger dark:hover:bg-rose-950/30 rounded-lg transition-colors cursor-pointer text-slate-455"
+                        className="p-1.5 hover:bg-rose-950/30 light:hover:bg-rose-50 hover:text-danger rounded-lg transition-colors duration-200 cursor-pointer text-slate-400"
                       >
-                        <Trash2 className="w-4.5 h-4.5" />
+                        <Trash2 className="w-5 h-5" />
                       </button>
 
                     </div>
@@ -130,7 +130,7 @@ export default function LeadTable({ leads, onEdit, onDelete }) {
             ) : (
               // Empty search filter placeholder
               <tr>
-                <td colSpan="7" className="px-6 py-12 text-center text-sm font-semibold text-slate-450">
+                <td colSpan="7" className="px-6 py-12 text-center text-sm font-semibold text-slate-400">
                   No matching lead accounts found.
                 </td>
               </tr>
