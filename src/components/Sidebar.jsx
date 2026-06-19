@@ -4,6 +4,7 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 // Import icons from lucide-react for the navigation items
 import { LayoutDashboard, Users, BarChart3, Settings, HelpCircle, Activity } from 'lucide-react';
+import toast from 'react-hot-toast';
 
 // Sidebar component definition
 export default function Sidebar() {
@@ -74,14 +75,14 @@ export default function Sidebar() {
         
         {/* Secondary options links */}
         <div className="flex flex-col gap-2">
-          <a href="#settings" title="System Settings" className="flex items-center justify-center lg:justify-start lg:gap-3.5 px-2 lg:px-4 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-slate-200 light:hover:text-slate-800 hover:bg-slate-900 light:hover:bg-slate-50 transition-colors duration-200">
+          <button onClick={() => toast('System Settings module is coming soon!', { icon: '⚙️' })} title="System Settings" className="flex w-full items-center justify-center lg:justify-start lg:gap-3.5 px-2 lg:px-4 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-slate-200 light:hover:text-slate-800 hover:bg-slate-900 light:hover:bg-slate-50 transition-colors duration-200 cursor-pointer">
             <Settings className="w-6 h-6 lg:w-5 lg:h-5 shrink-0" />
             <span className="hidden lg:block">System Settings</span>
-          </a>
-          <a href="#help" title="Support Center" className="flex items-center justify-center lg:justify-start lg:gap-3.5 px-2 lg:px-4 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-slate-200 light:hover:text-slate-800 hover:bg-slate-900 light:hover:bg-slate-50 transition-colors duration-200">
+          </button>
+          <button onClick={() => toast('Support Center is coming soon!', { icon: '🆘' })} title="Support Center" className="flex w-full items-center justify-center lg:justify-start lg:gap-3.5 px-2 lg:px-4 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-slate-200 light:hover:text-slate-800 hover:bg-slate-900 light:hover:bg-slate-50 transition-colors duration-200 cursor-pointer">
             <HelpCircle className="w-6 h-6 lg:w-5 lg:h-5 shrink-0" />
             <span className="hidden lg:block">Support Center</span>
-          </a>
+          </button>
         </div>
         
         {/* Glassmorphic user system/access license badge */}

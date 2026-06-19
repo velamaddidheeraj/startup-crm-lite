@@ -82,7 +82,8 @@ export default function Leads() {
   }, [leads, activeFilter, searchQuery]);
 
   return (
-    <div className="space-y-8 animate-scale-in">
+    <>
+      <div className="space-y-8 animate-scale-in">
 
       <Toaster position="top-right" reverseOrder={false} />
 
@@ -193,6 +194,8 @@ export default function Leads() {
         )}
       </div>
 
+      </div>
+
       {isModalOpen && (
         <div
           role="dialog"
@@ -225,6 +228,6 @@ export default function Leads() {
         </div>
       )}
 
-    </div>
+    </>
   );
 }

@@ -7,6 +7,7 @@ import Sidebar from './Sidebar';
 import BottomNav from './BottomNav';
 import LightModeToggle from './common/lightModeToggle';
 import { Search, Bell, Menu, X, Settings, HelpCircle } from 'lucide-react';
+import toast from 'react-hot-toast';
 
 // Loader fallback spinner component used by Suspense during page transition loading times
 const PageLoader = () => (
@@ -68,7 +69,7 @@ export default function Layout() {
               <LightModeToggle />
 
               {/* Notification bell button with active red indicators */}
-              <button className="relative p-2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-900 hover:bg-slate-800/80 light:bg-slate-50 light:hover:bg-slate-100 border border-slate-800 light:border-slate-200 rounded-xl text-slate-400 hover:text-slate-200 light:text-slate-500 light:hover:text-slate-800 transition-all duration-200 cursor-pointer">
+              <button onClick={() => toast('You have 2 new notifications!', { icon: '🔔' })} className="relative p-2 min-h-[44px] min-w-[44px] flex items-center justify-center bg-slate-900 hover:bg-slate-800/80 light:bg-slate-50 light:hover:bg-slate-100 border border-slate-800 light:border-slate-200 rounded-xl text-slate-400 hover:text-slate-200 light:text-slate-500 light:hover:text-slate-800 transition-all duration-200 cursor-pointer">
                 <Bell className="w-5 h-5" />
                 <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-indigo-500 animate-ping"></span>
                 <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-indigo-500"></span>
@@ -78,7 +79,7 @@ export default function Layout() {
               <div className="h-6 w-px bg-slate-800 light:bg-slate-200 transition-colors duration-200 hidden sm:block"></div>
 
               {/* Operator Avatar and status description */}
-              <div className="flex items-center gap-2.5">
+              <button onClick={() => toast('Profile details coming soon!', { icon: '👤' })} className="flex items-center gap-2.5 cursor-pointer hover:opacity-80 transition-opacity">
                 <div className="w-10 h-10 md:w-8 md:h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-violet-500 flex items-center justify-center font-bold text-white text-sm md:text-xs shadow-md shadow-indigo-500/10">
                   CR
                 </div>
@@ -86,7 +87,7 @@ export default function Layout() {
                   <span className="text-xs font-bold text-slate-200 light:text-slate-800 transition-colors duration-200">C-Suite Reviewer</span>
                   <span className="text-[10px] text-slate-400 light:text-slate-500 font-semibold transition-colors duration-200">CRM Supervisor</span>
                 </div>
-              </div>
+              </button>
 
             </div>
 
@@ -134,14 +135,14 @@ export default function Layout() {
                   />
                 </div>
                 <div className="flex flex-col gap-2 mt-4">
-                  <a href="#settings" className="flex items-center gap-4 px-4 py-3 min-h-[44px] rounded-xl text-sm font-bold text-slate-300 bg-slate-900 light:bg-slate-50">
+                  <button onClick={() => toast('System Settings coming soon!', { icon: '⚙️' })} className="flex w-full items-center gap-4 px-4 py-3 min-h-[44px] rounded-xl text-sm font-bold text-slate-300 bg-slate-900 light:bg-slate-50 cursor-pointer">
                     <Settings className="w-5 h-5" />
                     System Settings
-                  </a>
-                  <a href="#help" className="flex items-center gap-4 px-4 py-3 min-h-[44px] rounded-xl text-sm font-bold text-slate-300 bg-slate-900 light:bg-slate-50">
+                  </button>
+                  <button onClick={() => toast('Support Center coming soon!', { icon: '🆘' })} className="flex w-full items-center gap-4 px-4 py-3 min-h-[44px] rounded-xl text-sm font-bold text-slate-300 bg-slate-900 light:bg-slate-50 cursor-pointer">
                     <HelpCircle className="w-5 h-5" />
                     Support Center
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>

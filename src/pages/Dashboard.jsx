@@ -84,7 +84,8 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="space-y-8 animate-scale-in">
+    <>
+      <div className="space-y-8 animate-fade-in pb-10 md:pb-0">
 
       <Toaster position="top-right" reverseOrder={false} />
 
@@ -155,6 +156,8 @@ export default function Dashboard() {
           </div>
 
         </div>
+
+      </div>
 
       </div>
 
@@ -267,6 +270,6 @@ export default function Dashboard() {
         </div>
       )}
 
-    </div>
+    </>
   );
 }
